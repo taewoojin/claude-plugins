@@ -35,6 +35,16 @@ Claude Code에서 쓰는 개인 플러그인 모음이다.
 - Paseo 자리 플러그인 `worktree-placement`: Paseo가 워크트리를 만들 때마다 그 저장소의 `.worktrees.json`을 읽어 경로를 정한다. 파일이 없거나 깨졌으면 Paseo 기본 경로를 쓴다. `inside`는 git이 `.worktrees/`를 무시할 때만 쓴다. 기계마다 한 번 설치한다. `worktree-setup`이 안내하지만 직접 하려면 Paseo의 플러그인을 켠 뒤 셸에서 `paseo plugin install git:taewoojin/claude-plugins:plugins/worktrees/paseo/worktree-placement`를 실행한다. Git에서 받으므로 이 저장소의 기본 브랜치에 올라간 뒤부터 설치된다
 - 플러그인은 사용자 범위로 켜도 되고 프로젝트 범위로 켜도 된다. 프로젝트마다 다른 값은 범위와 상관없이 그 프로젝트의 `.worktrees.json`에서 읽는다
 
+### codex-review
+
+Codex CLI로 PR 하나를 감사한다. 다른 계열 모델의 눈으로 diff를 한 번 더 보게 하려는 것이다. 언제 돌리고 실패하면 무엇으로 대신할지는 각 프로젝트의 `AGENTS.md`가 정한다. 플러그인은 Codex를 돌리는 방법만 담는다.
+
+- `codex-review` 스킬: 지시문을 쓰고, 스크립트를 돌리고, 결과를 읽는 절차. Codex가 매긴 심각도는 참고값이라 지적마다 코드에서 확인한 뒤에 쓴다
+- `scripts/codex-review.sh <저장소 폴더> <PR 번호> <지시문 파일> <출력 폴더>`: PR 끝을 분리된 워크트리로 꺼내 읽기 전용 sandbox에서 감사하고 `result.json`(`schema.json` 형식)을 남긴다. 끝나면 워크트리를 지운다. 머지된 PR도 감사할 수 있다
+- 사용자 설정(`~/.codex/config.toml`)을 읽지 않고 돌린다. 감사 중에 MCP 서버·플러그인·훅이 돌지 않게 하려는 것이다. 모델은 그 파일의 `model`을 따로 읽어 쓴다. `CODEX_REVIEW_MODEL`·`CODEX_REVIEW_EFFORT`(기본 `xhigh`)로 바꾼다
+- 실행 전에 codex 설치와 로그인을 확인하고, 실패하면 종료 코드(2~7)와 한 줄 안내를 낸다
+- `codex`(로그인된 상태)와 `python3`가 필요하다
+
 ## 설치
 
 Claude Code 터미널 프롬프트에서:
