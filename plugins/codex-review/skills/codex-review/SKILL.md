@@ -37,7 +37,7 @@ Do not paste the diff. The script gives Codex the diff range.
 - The script makes a detached worktree of the PR head in `<output folder>/tree`, and removes it on exit.
 - The diff range is from the merge base of the main branch and the PR head. This works for a merged PR too.
 - Codex runs with `--ignore-user-config`, so no MCP server, plugin, or hook of the user config runs. The script takes the model from `model` in `~/.codex/config.toml`.
-- `CODEX_REVIEW_EFFORT` sets the reasoning effort (default `xhigh`). `CODEX_REVIEW_MODEL` sets the model.
+- `CODEX_REVIEW_EFFORT` sets the reasoning effort (default `high`). `CODEX_REVIEW_MODEL` sets the model.
 
 On success the last line gives the verdict, the finding count, and the path of `result.json`.
 

@@ -5,7 +5,7 @@
 # 결과: <출력 폴더>/result.json(schema.json 형식), <출력 폴더>/log.txt(Codex 출력)
 #
 # 환경 변수
-#   CODEX_REVIEW_EFFORT  추론 강도. 기본 xhigh.
+#   CODEX_REVIEW_EFFORT  추론 강도. 기본 high.
 #   CODEX_REVIEW_MODEL   모델. 없으면 ~/.codex/config.toml의 model, 그것도 없으면 Codex 기본값.
 #
 # 종료 코드
@@ -28,7 +28,7 @@ command -v codex >/dev/null 2>&1 || fail 3 "codex가 설치되어 있지 않다.
 codex login status >/dev/null 2>&1 || fail 4 "codex에 로그인되어 있지 않다. 셸에서 'codex login'을 실행한다."
 
 here="$(cd "$(dirname "$0")" && pwd)"
-effort="${CODEX_REVIEW_EFFORT:-xhigh}"
+effort="${CODEX_REVIEW_EFFORT:-high}"
 model="${CODEX_REVIEW_MODEL:-}"
 if [ -z "$model" ]; then
   cfg="${CODEX_HOME:-$HOME/.codex}/config.toml"

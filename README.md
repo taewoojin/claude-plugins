@@ -41,7 +41,7 @@ Codex CLI로 PR 하나를 감사한다. 다른 계열 모델의 눈으로 diff�
 
 - `codex-review` 스킬: 지시문을 쓰고, 스크립트를 돌리고, 결과를 읽는 절차. Codex가 매긴 심각도는 참고값이라 지적마다 코드에서 확인한 뒤에 쓴다
 - `scripts/codex-review.sh <저장소 폴더> <PR 번호> <지시문 파일> <출력 폴더>`: PR 끝을 분리된 워크트리로 꺼내 읽기 전용 sandbox에서 감사하고 `result.json`(`schema.json` 형식)을 남긴다. 끝나면 워크트리를 지운다. 머지된 PR도 감사할 수 있다
-- 사용자 설정(`~/.codex/config.toml`)을 읽지 않고 돌린다. 감사 중에 MCP 서버·플러그인·훅이 돌지 않게 하려는 것이다. 모델은 그 파일의 `model`을 따로 읽어 쓴다. `CODEX_REVIEW_MODEL`·`CODEX_REVIEW_EFFORT`(기본 `xhigh`)로 바꾼다
+- 사용자 설정(`~/.codex/config.toml`)을 읽지 않고 돌린다. 감사 중에 MCP 서버·플러그인·훅이 돌지 않게 하려는 것이다. 모델은 그 파일의 `model`을 따로 읽어 쓴다. `CODEX_REVIEW_MODEL`·`CODEX_REVIEW_EFFORT`(기본 `high`)로 바꾼다
 - 실행 전에 codex 설치와 로그인을 확인하고, 실패하면 종료 코드(2~7)와 한 줄 안내를 낸다
 - `codex`(로그인된 상태)와 `python3`가 필요하다
 
