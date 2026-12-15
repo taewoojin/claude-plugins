@@ -21,7 +21,7 @@ Read `.worktrees.json` at the root of the main folder. If it is missing, tell th
 
 ## Make
 
-Use Paseo when `paseo` is on PATH or at `/Applications/Paseo.app/Contents/Resources/bin/paseo`. With Paseo, a work agent does the task inside the new workspace, so the user sees it as a tab of that workspace in the sidebar. The current session coordinates.
+Use Paseo when `paseo` is on PATH or at `/Applications/Paseo.app/Contents/Resources/bin/paseo`. With Paseo, a work agent does the task inside the new workspace, so the user sees it as a tab of that workspace in the sidebar. The current session only opens the task. The user talks about the task directly in the work agent tab.
 
 1. Make the workspace:
 
@@ -45,14 +45,13 @@ Use Paseo when `paseo` is on PATH or at `/Applications/Paseo.app/Contents/Resour
 
    - Use the provider of the current session unless the user names one.
    - Always write `--mode`. The CLI does not use the default mode of the app. Without the flag the agent asks before each edit. Use the `DEFAULT MODE` column of `paseo provider ls` for that provider.
-   - The brief is the only context of the work agent. Give the user's goal, every decision made in this conversation, the files to read, the success criteria, and the report you want. The work agent starts in the worktree and loads the project instructions from there.
+   - The brief is the only context of the work agent. Give the user's goal, every decision made in this conversation, the files to read, and the success criteria. The work agent starts in the worktree and loads the project instructions from there. Tell it to follow the rules that the project instructions give for a work agent (for example, where to record decisions and how to report its state).
    - Keep `agentId` from the output.
 
-3. Coordinate:
-   - `paseo wait <agentId>` waits until the agent is idle. `paseo logs <agentId>` shows what it did.
-   - `paseo send <agentId> --no-wait "<message>"` gives a follow-up or a user answer. Without `--no-wait`, `send` waits until the agent finishes the message, and a long task goes over the command timeout. Use `paseo wait` to wait.
-   - Do not edit files in the worktree while the work agent runs. Review its diff in the worktree before you report to the user.
-   - The main session merges the PR. Do not tell the work agent to merge. Archive stops every agent of the workspace, so a work agent that merges its own PR stops before it can report.
+3. Hand off and stop:
+   - Tell the user the workspace and the title of the work agent tab. Then end your turn. Do not wait for the work agent and do not relay messages to it. A relay changes information and adds time.
+   - Do not edit files in the worktree while the work agent runs.
+   - To merge, the user opens a new session in the main folder and asks for the merge. Do not tell the work agent to merge. Archive stops every agent of the workspace, so a work agent that merges its own PR stops before it can report.
 
 The branch has no upstream. The first push is `git push -u origin <branch>`.
 
